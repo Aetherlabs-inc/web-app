@@ -8,6 +8,7 @@ This repository contains the authenticated dashboard application where users (ar
 
 ## Features
 
+- **Authentication**: Login and signup pages
 - **Dashboard**: Overview and analytics
 - **Artwork Management**: Register, view, and manage artworks
 - **Certificates**: View and manage authentication certificates
@@ -60,6 +61,7 @@ pnpm dev
 
 ```
 app/
+  (Auth)/            # Authentication routes (login/signup)
   (Main)/            # Authenticated routes
     dashboard/       # Dashboard page
     artworks/        # Artwork management
