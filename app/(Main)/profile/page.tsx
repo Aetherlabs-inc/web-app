@@ -381,7 +381,9 @@ export default function ProfilePage() {
                             </div>
                             <div className="mt-4 text-sm text-muted-foreground">
                                 <p>Member since: {new Date(profile.created_at).toLocaleDateString()}</p>
-                                <p>Last updated: {new Date(profile.updated_at).toLocaleDateString()}</p>
+                                {profile.updated_at && (
+                                    <p>Last updated: {new Date(profile.updated_at).toLocaleDateString()}</p>
+                                )}
                             </div>
                         </CardContent>
                     </Card>
