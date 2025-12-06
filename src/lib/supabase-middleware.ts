@@ -58,6 +58,21 @@ export async function updateSession(request: NextRequest) {
         return NextResponse.redirect(url)
     }
 
+    // Handle root path redirect
+    if (pathname === '/') {
+        if (!user) {
+            console.log('Middleware - Redirecting unauthenticated user from root to login')
+            const url = request.nextUrl.clone()
+            url.pathname = '/login'
+            return NextResponse.redirect(url)
+        } else {
+            console.log('Middleware - Redirecting authenticated user from root to dashboard')
+            const url = request.nextUrl.clone()
+            url.pathname = '/dashboard'
+            return NextResponse.redirect(url)
+        }
+    }
+
     // If user is authenticated and trying to access login/signup, redirect to dashboard
     if (user && (pathname === '/login' || pathname === '/signup')) {
         console.log('Middleware - Redirecting authenticated user to dashboard')
